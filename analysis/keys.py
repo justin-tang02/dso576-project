@@ -19,6 +19,9 @@ NON_ARTIST_KEYS = frozenset({
     "unknown",
     "unknown artist",
     "[unknown]",
+    "[unknown artist]",
+    "[no artist]",
+    "[object object]",
     "<unknown>",
     "n/a",
 })

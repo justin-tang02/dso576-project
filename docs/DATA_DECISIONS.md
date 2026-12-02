@@ -40,6 +40,6 @@ Consequence: this is one incremental dump, not complete user histories. 71.8% of
 | 13 | Heavy users | Only Leo flags users above the 99.5th percentile of listens (3,786,192 rows). | Keep the flag; the dashboard offers an "Exclude heavy users" population built from it. | `analysis/load.py` |
 | 14 | Non-artist credits | Not addressed by anyone. | Exclude `various artists`, `unknown`, `[unknown]` and similar (list in `NON_ARTIST_KEYS`) from artist metrics only. | `analysis/keys.py` |
 
-## Rerun needed on the full file
+## September full-file rerun
 
-Rules 3 to 6 and 9 changed the cleaner, so `submission_evidence/` holds the Module 6 run and will differ slightly in distinct artist keys. Regenerate with the commands in README.md ("Full pipeline"); the row counts above should not change.
+The [revised cleaning method](../new_clean_method.md) records the full-file rerun and links the verified September tables. The earlier Module 6 evidence remains in `submission_evidence/`.

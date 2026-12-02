@@ -1,0 +1,18 @@
+{
+  "parquet_rows": 5022599,
+  "distinct_source_rows": 5022599,
+  "rows_after_snapshot_cutoff": 0,
+  "review_rows_recomputed": 175762,
+  "suspected_duplicate_flag_mismatches": 0,
+  "distinct_listeners_full_snapshot": 24625,
+  "window_start_utc": "2026-09-01",
+  "window_end_utc": "2026-09-28",
+  "window_listens": 1415262,
+  "window_listeners": 24618,
+  "peak_day_utc": "2026-09-28",
+  "peak_day_listens": 1329176,
+  "entry_artist_track_pairs": 205861,
+  "entry_min_eligible_to_display": 5,
+  "entry_pairs_meeting_minimum": 0,
+  "entry_max_eligible_listeners": 2
+}

@@ -11,10 +11,12 @@ from pathlib import Path
 
 import pandas as pd
 import pyarrow as pa
+import pyarrow.dataset as ds
 
 from .config import POPULATIONS, AnalysisConfig
 from .keys import NON_ARTIST_KEYS
 
+OPTIONAL_QUALITY_FLAGS = ("flag_suspected_duplicate", "flag_non_artist")
 LISTENS_SCHEMA = pa.schema([
     ("source_row", pa.int64()),
     ("user_id", pa.int64()),
@@ -27,8 +29,9 @@ LISTENS_SCHEMA = pa.schema([
     ("flag_heavy_user", pa.bool_()),
     ("flag_bad_duration", pa.bool_()),
     ("flag_key_conflict", pa.bool_()),
+    *((name, pa.bool_()) for name in OPTIONAL_QUALITY_FLAGS),
 ])
-REQUIRED_COLUMNS = tuple(LISTENS_SCHEMA.names)
+REQUIRED_COLUMNS = tuple(name for name in LISTENS_SCHEMA.names if name not in OPTIONAL_QUALITY_FLAGS)
 
 
 def validate_listens(listens: pd.DataFrame) -> None:
@@ -39,8 +42,13 @@ def validate_listens(listens: pd.DataFrame) -> None:
 
 def load_listens(path: Path) -> pd.DataFrame:
     """All cleaned listens with a ``listen_day`` (UTC midnight, tz-naive) column added."""
-    listens = pd.read_parquet(path, columns=list(REQUIRED_COLUMNS))
+    available = ds.dataset(path, format="parquet").schema.names
+    columns = [name for name in LISTENS_SCHEMA.names if name in available]
+    listens = pd.read_parquet(path, columns=columns)
     validate_listens(listens)
+    for name in OPTIONAL_QUALITY_FLAGS:
+        if name not in listens:
+            listens[name] = pd.Series(pd.NA, index=listens.index, dtype="boolean")
     return add_listen_day(listens)
 
 

@@ -1,0 +1,9 @@
+duplicate_type,count,handling
+exact normalized duplicate rows,0,Remove later copies; first source row is retained.
+rows participating in repeated listen keys,0,Keep; repeated user_id + listened_at + recording_msid can describe repeated submissions or plays.
+distinct repeated listen keys,0,Review separately from exact duplicates.
+rows in conflicting listen keys,0,Keep and flag because normalized content differs.
+suspected duplicate groups,86597,"Group by listener, UTC timestamp, artist key and track key. Keep all rows."
+suspected duplicate rows,173564,Flag every member of a repeated name-based event key.
+excess rows if one per suspected group,86967,Sensitivity count only.
+conflicting listen keys,0,Keep and flag because normalized content differs.

@@ -1,0 +1,10 @@
+metric,records,denominator_or_note
+total cleaned listens,5022599,One row per retained listen event.
+valid known listening time before cleaning (hours),161891.784,"Source valid durations before required-field, duplicate, and future-row removals; denominator rows=2711160."
+listens with primary artist MBID,222390,Count of cleaned listen rows with a valid primary artist MBID.
+listens without primary artist MBID,4800209,Kept as an explicit missing-artist group.
+listens with valid known duration,2711160,"Nonmissing durations > 0 and <= 7,200,000 ms; implausible and missing values are excluded from time totals."
+distinct users,24625,Distinct user_id among cleaned listens.
+distinct artists by MBID,25177,Distinct nonmissing primary_artist_mbid; not distinct display names.
+distinct artist name keys,270715,"Distinct case-folded, whitespace-normalized artist_name; includes artists without MBIDs but may conflate or split ambiguous names."
+valid known total listening time (hours),161891.784,"Sum of valid duration_ms divided by 3,600,000; missing and flagged durations excluded."

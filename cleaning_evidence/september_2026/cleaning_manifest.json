@@ -1,0 +1,30 @@
+{
+  "input_file": "9.listens",
+  "input_bytes": 3214994924,
+  "sha256_read_bytes": "54cfe730df6eaf3aac9dd16421a262f96fd69887a6216658c699ec738bb75fcb",
+  "line_limit": null,
+  "as_of_utc": "2026-09-29T00:00:03.285257+00:00",
+  "cutoff_source": "ListenBrainz dump 2686 END_TIMESTAMP",
+  "reporting_month": "2026-09",
+  "counts": {
+    "input_lines": 5022599,
+    "missing_user_or_time": 0,
+    "exact_duplicates": 0,
+    "future_listens": 0,
+    "clean_rows": 5022599,
+    "review_rows": 175762
+  },
+  "fallback_input_rows": {
+    "artist_mbids": 950,
+    "recording_mbid": 955
+  },
+  "review_flags": [
+    "flag_suspected_duplicate",
+    "flag_key_conflict",
+    "flag_bad_duration",
+    "flag_non_artist"
+  ],
+  "heavy_user_threshold_exclusive": 964,
+  "suspected_duplicate_groups": 86597,
+  "artist_keys_with_multiple_primary_mbids": 491
+}
