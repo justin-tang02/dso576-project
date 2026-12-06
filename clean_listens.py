@@ -91,7 +91,9 @@ def normalize_record(source_row: int, record: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(additional, dict):
         additional = {}
 
-    artist_ids = additional.get("artist_mbids") or []
+    mapping = metadata.get("mbid_mapping")
+    mapping = mapping if isinstance(mapping, dict) else {}
+    artist_ids = additional.get("artist_mbids") or mapping.get("artist_mbids") or []
     if isinstance(artist_ids, str):
         artist_ids = [artist_ids]
     if not isinstance(artist_ids, list):
@@ -118,7 +120,7 @@ def normalize_record(source_row: int, record: dict[str, Any]) -> dict[str, Any]:
         "user_name": text_value(record.get("user_name")),
         "listened_at": epoch_to_iso(record.get("timestamp", record.get("listened_at"))),
         "recording_msid": recording_msid,
-        "recording_mbid": valid_uuid(additional.get("recording_mbid")),
+        "recording_mbid": valid_uuid(additional.get("recording_mbid") or mapping.get("recording_mbid")),
         "artist_mbids": "|".join(artist_ids) or None,
         "primary_artist_mbid": artist_ids[0] if artist_ids else None,
         "n_credited_artists": len(artist_ids),

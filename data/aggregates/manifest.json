@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-07T19:39:09+00:00",
-  "source_listens": "data/processed/listens.parquet",
+  "generated_at_utc": "2026-12-06T19:57:28+00:00",
+  "source_listens": "../rebuild/data/processed/listens.parquet",
   "is_demo": false,
   "analysis_config": {
     "window_start": "2026-09-01",
@@ -35,26 +35,30 @@
     "window_listens": 1415262,
     "window_share": 0.28177881610695976,
     "window_listeners": 24618,
-    "window_artists": 166127,
+    "window_artists": 158044,
     "window_non_artist_listens": 928,
-    "window_mbid_share": 0.15007327265198953,
+    "window_mbid_share": 0.2982952979730962,
     "window_heavy_user_listen_share": 0.12834867324919344,
     "window_heavy_users": 119,
     "multi_day_listener_share": 0.20781541961166625,
     "retention_sufficient": true,
     "last_eligible_discovery": "2026-09-21",
     "artist_listeners_p50": 3.0,
-    "artist_listeners_p90": 13.0,
-    "artist_listeners_p99": 87.0,
-    "artist_listeners_max": 1058
+    "artist_listeners_p90": 14.0,
+    "artist_listeners_p99": 95.0,
+    "artist_listeners_max": 1066
   },
   "row_counts": {
-    "artist_metrics": 87890,
-    "artist_weekly": 351560,
-    "entry_tracks": 408796,
-    "artist_segments": 157498,
+    "artist_metrics": 92815,
+    "artist_weekly": 371260,
+    "entry_tracks": 476161,
+    "artist_segments": 167773,
     "segment_users": 6,
     "daily_coverage": 60
   },
-  "build_seconds": 9.5
+  "build_seconds": 11.6,
+  "artist_attribution": {
+    "credit_overrides": 327481,
+    "multi_artist_listens": 78345
+  }
 }

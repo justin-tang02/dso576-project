@@ -72,3 +72,19 @@ def window_rows(listens: pd.DataFrame, cfg: AnalysisConfig) -> pd.DataFrame:
     end = pd.Timestamp(cfg.window_end)
     mask = listens["listen_day"].between(start, end)
     return listens.loc[mask].copy()
+
+
+CREDIT_COLUMNS = ["artist_key", "artist_name", "primary_artist_mbid"]
+
+
+def attributed_rows(listens: pd.DataFrame, credits: pd.DataFrame) -> pd.DataFrame:
+    """Replace the artist credit on each matching source line with its resolved artists."""
+    overrides = credits[["source_row", *CREDIT_COLUMNS]]
+    if overrides.duplicated(["source_row", "artist_key"]).any():
+        raise ValueError("Artist credits contain duplicate source-row and artist keys")
+    # Source line numbers are unique within a snapshot, not across snapshots.
+    use_override = listens["source_row"].isin(overrides["source_row"])
+    expanded = listens.loc[use_override].drop(columns=CREDIT_COLUMNS).merge(
+        overrides, on="source_row", how="inner", validate="one_to_many", sort=False,
+    )
+    return pd.concat([listens.loc[~use_override], expanded], ignore_index=True)
